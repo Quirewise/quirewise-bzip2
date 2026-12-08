@@ -17,6 +17,14 @@ else()
     set(QW_LIBRARY_TYPE STATIC)
 endif()
 
+if(NOT TARGET Quirewise::Types)
+    if(QUIREWISE_TYPES_SOURCE_DIR)
+        add_subdirectory("${QUIREWISE_TYPES_SOURCE_DIR}" "${CMAKE_CURRENT_BINARY_DIR}/quirewise-types")
+    else()
+        find_package(QuirewiseTypes CONFIG REQUIRED)
+    endif()
+endif()
+
 add_library(quirewise_bzip2 ${QW_LIBRARY_TYPE} src/bzip2_decode.c)
 add_library(Quirewise::Bzip2 ALIAS quirewise_bzip2)
 set_target_properties(quirewise_bzip2 PROPERTIES
@@ -25,6 +33,7 @@ set_target_properties(quirewise_bzip2 PROPERTIES
     POSITION_INDEPENDENT_CODE ON
     C_STANDARD 11
     C_STANDARD_REQUIRED ON)
+target_link_libraries(quirewise_bzip2 PUBLIC Quirewise::Types)
 target_compile_features(quirewise_bzip2 PUBLIC c_std_11)
 target_include_directories(quirewise_bzip2
     PUBLIC
