@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.21)
 project(QuirewiseBzip2 VERSION 0.9.0 LANGUAGES C)
 
 # Quirewise bzip2: a standalone bzip2 decompressor with no dependencies.
-# Extracted from quirewise-base so the format can evolve and ship on its own.
+# Standalone format package so the format can evolve and ship on its own.
 
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
