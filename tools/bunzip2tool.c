@@ -103,7 +103,7 @@ int main(int argc, char **argv) {
         free(data);
         return BZIP2_EXIT_RESOURCE;
     }
-    if (!qwbzip2_decompress(data, size, decoded, output_size)) {
+    if (qwbzip2_decompress(data, size, decoded, output_size) != QW_STATUS_OK) {
         fprintf(stderr, "bunzip2: cannot decompress %s\n", input);
         free(decoded);
         free(data);

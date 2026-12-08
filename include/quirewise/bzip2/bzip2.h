@@ -15,6 +15,8 @@
  * This is a decoder only: there is no bzip2 encoder in this package.
  */
 
+#include "quirewise/types/status.h"
+
 #include <stddef.h>
 #include <stdint.h>
 
@@ -36,7 +38,7 @@ uint32_t qwbzip2_abi_version(void);
  * Returns 1 on success and 0 on malformed, truncated or unsupported input. On
  * failure `output` may contain partial data; callers must not use it.
  */
-int qwbzip2_decompress(const uint8_t *input, size_t input_size,
+QwStatus qwbzip2_decompress(const uint8_t *input, size_t input_size,
                        uint8_t *output, size_t output_size);
 
 #ifdef __cplusplus

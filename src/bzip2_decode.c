@@ -438,17 +438,17 @@ uint32_t qwbzip2_abi_version(void) {
     return QUIREWISE_BZIP2_ABI_VERSION;
 }
 
-int qwbzip2_decompress(const uint8_t *input, size_t input_size,
+QwStatus qwbzip2_decompress(const uint8_t *input, size_t input_size,
                             uint8_t *output, size_t output_size)
 {
     BzBits bits;
     size_t produced = 0u;
     if (input == NULL || output == NULL || input_size < 4u) {
-        return 0;
+        return QW_STATUS_ERR_FORMAT;
     }
     if (input[0] != 'B' || input[1] != 'Z' || input[2] != 'h' ||
         input[3] < '1' || input[3] > '9') {
-        return 0;
+        return QW_STATUS_ERR_FORMAT;
     }
     memset(&bits, 0, sizeof(bits));
     bits.data = input;
@@ -459,30 +459,31 @@ int qwbzip2_decompress(const uint8_t *input, size_t input_size,
         for (;;) {
             uint64_t magic;
             if (!bz_bits64(&bits, 48u, &magic)) {
-                return 0;
+                return QW_STATUS_ERR_FORMAT;
             }
             if (magic == BZ_END_MAGIC) {
                 uint32_t combined;
                 if (!bz_bits(&bits, 32u, &combined)) {
-                    return 0;
+                    return QW_STATUS_ERR_FORMAT;
                 }
                 bz_align(&bits);
                 break;
             }
             if (magic != BZ_BLOCK_MAGIC) {
-                return 0;
+                return QW_STATUS_ERR_FORMAT;
             }
             {
                 uint32_t crc;
                 if (!bz_bits(&bits, 32u, &crc)) {
-                    return 0;
+                    return QW_STATUS_ERR_FORMAT;
                 }
                 if (!bz_block(&bits, max_block, output, output_size,
                               &produced)) {
-                    return 0;
+                    return QW_STATUS_ERR_FORMAT;
                 }
             }
         }
     }
-    return produced == output_size;
+    return produced == output_size ? QW_STATUS_OK
+                                   : QW_STATUS_ERR_FORMAT;
 }

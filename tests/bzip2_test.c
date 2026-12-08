@@ -139,8 +139,8 @@ int main(void)
     size_t index;
     size_t line_length = sizeof(BZ_MULTI_LINE) - 1u;
 
-    if (!qwbzip2_decompress(bz_stream, sizeof(bz_stream), output,
-                                 sizeof(bz_payload))) {
+    if (qwbzip2_decompress(bz_stream, sizeof(bz_stream), output,
+                                 sizeof(bz_payload)) != QW_STATUS_OK) {
         fputs("bzip2: single-block decompression failed\n", stderr);
         return 1;
     }
@@ -149,7 +149,7 @@ int main(void)
         return 1;
     }
     if (qwbzip2_decompress(bz_stream, sizeof(bz_stream) / 2u, output,
-                                sizeof(bz_payload))) {
+                                sizeof(bz_payload)) == QW_STATUS_OK) {
         fputs("bzip2: truncated stream accepted\n", stderr);
         return 1;
     }
@@ -158,8 +158,8 @@ int main(void)
         fputs("bzip2: out of memory\n", stderr);
         return 1;
     }
-    if (!qwbzip2_decompress(bz_multi_stream, sizeof(bz_multi_stream),
-                                 multi, BZ_MULTI_TOTAL)) {
+    if (qwbzip2_decompress(bz_multi_stream, sizeof(bz_multi_stream),
+                                 multi, BZ_MULTI_TOTAL) != QW_STATUS_OK) {
         free(multi);
         fputs("bzip2: multi-block decompression failed\n", stderr);
         return 1;
